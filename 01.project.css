@@ -1,0 +1,156 @@
+* {
+	box-sizing: border-box;
+}
+
+:root {
+	font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+	color: #182230;
+	background: #eef4f1;
+}
+
+body {
+	min-width: 320px;
+	min-height: 100vh;
+	margin: 0;
+	background: linear-gradient(135deg, #e4f0ec 0%, #f7f4ed 100%);
+}
+
+.app {
+	display: grid;
+	min-height: 100vh;
+	padding: 32px 16px;
+	place-items: center;
+}
+
+.todo-card {
+	width: min(100%, 560px);
+	padding: clamp(24px, 5vw, 44px);
+	border: 1px solid #d5e1dc;
+	border-radius: 8px;
+	background: #ffffff;
+	box-shadow: 0 18px 45px rgba(36, 61, 53, 0.12);
+}
+
+h1 {
+	margin: 0 0 24px;
+	color: #203b34;
+	font-size: clamp(1.8rem, 5vw, 2.5rem);
+	letter-spacing: 0;
+	text-align: center;
+}
+
+.todo-form {
+	display: flex;
+	gap: 10px;
+}
+
+#task-input {
+	min-width: 0;
+	flex: 1;
+	padding: 13px 14px;
+	border: 1px solid #bdcdc6;
+	border-radius: 6px;
+	color: #182230;
+	font: inherit;
+	outline: none;
+}
+
+#task-input:focus {
+	border-color: #2e7562;
+	box-shadow: 0 0 0 3px rgba(46, 117, 98, 0.16);
+}
+
+button {
+	border: 0;
+	border-radius: 6px;
+	cursor: pointer;
+	font: inherit;
+	font-weight: 700;
+	transition: background-color 160ms ease, transform 160ms ease;
+}
+
+button:hover {
+	transform: translateY(-1px);
+}
+
+button:active {
+	transform: translateY(0);
+}
+
+#add-btn {
+	padding: 0 22px;
+	background: #2e7562;
+	color: #ffffff;
+}
+
+#add-btn:hover {
+	background: #245e4f;
+}
+
+#todo-list {
+	display: grid;
+	gap: 10px;
+	margin: 24px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+#todo-list li {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 52px;
+	padding: 8px 10px 8px 16px;
+	border-left: 4px solid #d69a3a;
+	border-radius: 6px;
+	background: #f4f8f6;
+	overflow-wrap: anywhere;
+}
+
+#todo-list li::first-line {
+	flex: 1;
+}
+
+#todo-list button {
+	flex: 0 0 auto;
+	padding: 8px 11px;
+	font-size: 0.82rem;
+}
+
+#todo-list button:first-of-type {
+	margin-left: auto;
+	background: #dcece7;
+	color: #205c4d;
+}
+
+#todo-list button:first-of-type:hover {
+	background: #c8e0d8;
+}
+
+#todo-list button:last-of-type {
+	background: #f7dfdc;
+	color: #a33d35;
+}
+
+#todo-list button:last-of-type:hover {
+	background: #f1c8c3;
+}
+
+@media (max-width: 480px) {
+	.todo-form {
+		flex-direction: column;
+	}
+
+	#add-btn {
+		min-height: 46px;
+	}
+
+	#todo-list li {
+		flex-wrap: wrap;
+		padding: 12px;
+	}
+
+	#todo-list button:first-of-type {
+		margin-left: auto;
+	}
+}
